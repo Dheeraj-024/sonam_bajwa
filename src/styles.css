@@ -1,0 +1,162 @@
+:root{--bg:#fafaf9;--panel:#fff;--text:#1c1c1e;--muted:#74747c;--line:#e8e8e6;--accent:#3f5efb;--chip:#f1f1ef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141415;--panel:#1b1b1d;--text:#ececee;--muted:#8d8d96;--line:#2a2a2d;--accent:#8a9bff;--chip:#232326;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;align-items:center;padding:14px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:600;font-size:16px;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:16px}
+.nav button{background:none;border:0;padding:4px 10px;cursor:pointer;color:var(--muted);font-size:14px}
+.nav button:hover{color:var(--text)}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--muted);font-size:14px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghost:hover{color:var(--text)}
+main{max-width:1000px;margin:0 auto;padding:32px 24px}
+h2{margin:36px 0 2px;font-size:17px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+.sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+.hero{margin-bottom:8px}
+.hero h1{margin:0 0 14px;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.bar{display:flex;gap:8px}
+.search{position:relative;flex:1}
+.search input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.search input:focus{border-color:var(--accent);outline:0}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sugg button{display:flex;justify-content:space-between;width:100%;padding:9px 14px;background:none;border:0;cursor:pointer;text-align:left}
+.sugg button:hover{background:var(--chip)}
+.sugg span{color:var(--muted);font-size:13px}
+.go{padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
+.go:hover{border-color:var(--accent)}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;color:var(--muted)}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--chip);border-color:var(--muted);color:var(--text)}
+.row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px}
+.card{flex:0 0 140px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.poster{width:100%;height:196px;object-fit:cover;border-radius:8px;display:flex;align-items:flex-end;padding:10px;color:rgba(255,255,255,.92);font-size:14px;font-weight:600;line-height:1.2}
+.meta{margin-top:6px;font-size:14px}.meta b{display:block;font-weight:500}
+.meta span{color:var(--muted);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;max-width:400px;margin:12vh auto 0}
+.panel input{display:block;width:100%;margin:10px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.primary{width:100%;padding:10px;border:0;border-radius:8px;background:var(--text);color:var(--bg);font-weight:600;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.err{color:#c0392b;font-size:13px;min-height:20px}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal{background:var(--panel);border-radius:12px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.mtop{display:flex;gap:18px}.mtop .poster{flex:0 0 120px;width:120px;height:176px}
+.mtop h2{font-size:20px}
+.foot{margin:48px 0 16px;color:var(--muted);font-size:12px}
+@media(max-width:560px){.mtop{flex-direction:column}}
+.brand{background:none;border:0;cursor:pointer;padding:0;color:var(--text)}
+.nav button[aria-current=page]{color:var(--text);font-weight:600}
+header .search{max-width:360px;margin-left:auto}
+header .search input{padding:8px 12px;font-size:14px}
+.sugg .all{justify-content:center;color:var(--accent);border-top:1px solid var(--line)}
+.card{position:relative}
+.cardbtn{background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
+.save{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;line-height:1;font-size:15px}
+.save.on{background:var(--accent)}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline}
+.feature{display:flex;gap:28px;align-items:center;justify-content:space-between}
+.feature h1{font-size:30px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.feature p:not(.sub){max-width:52ch;margin:0 0 16px}
+.feature .poster{flex:0 0 150px;width:150px;height:210px}
+.solid{padding:7px 16px;border:0;border-radius:8px;background:var(--text);color:var(--bg);font-weight:600;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0 18px}
+.filters label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.filters select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px}
+.grid .card{flex:none}
+@media(max-width:700px){header{flex-wrap:wrap;padding:12px 16px}header .search{order:5;flex-basis:100%;max-width:none;margin:0}.nav{margin-left:0}.feature .poster{display:none}}
+
+/* Soft two-colour background: indigo top-left, rose top-right */
+:root{--tint1:rgba(99,102,241,.14);--tint2:rgba(244,114,182,.13)}
+@media (prefers-color-scheme:dark){:root{--tint1:rgba(99,102,241,.20);--tint2:rgba(236,72,153,.13)}}
+body{background-color:var(--bg);background-image:radial-gradient(900px 520px at 5% -8%,var(--tint1),transparent 65%),radial-gradient(800px 480px at 100% 0%,var(--tint2),transparent 65%);background-repeat:no-repeat;background-attachment:fixed;min-height:100vh}
+header{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chip.on{background:color-mix(in srgb,var(--accent) 16%,var(--panel));border-color:var(--accent);color:var(--text)}
+
+/* Subtle motion: hover lift, pop-ups, floating buttons */
+.poster{transition:transform .2s ease,box-shadow .2s ease}
+.save{transition:opacity .15s,background .15s,transform .15s}
+.save:active{transform:scale(.9)}
+@media(hover:hover){
+  .cardbtn:hover .poster{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+  .save{opacity:0}
+  .card:hover .save,.save:focus-visible,.save.on{opacity:1}
+}
+.chip,.ghost,.solid,.go{transition:background .15s,border-color .15s,color .15s,opacity .15s}
+.solid:hover{opacity:.88}
+.overlay{animation:fade .18s ease}
+.modal{animation:pop .2s ease}
+.sugg{animation:fade .12s ease}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,10px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 18px;border-radius:999px;background:var(--text);color:var(--bg);font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:rise .22s ease}
+.toast button{background:none;border:0;color:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pill,.round{border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .15s}
+.pill{padding:8px 14px;border-radius:999px;font-size:14px}
+.round{width:40px;height:40px;border-radius:50%;font-size:18px}
+.pill:hover,.round:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Click feedback: a small press-in on buttons, and a soft fade when switching pages */
+button[class],button:not([class]){transition:transform .12s ease,background .15s,border-color .15s,color .15s,opacity .15s}
+button:not(:disabled):active{transform:scale(.96)}
+button.save:active{transform:scale(.85)}
+button.cardbtn:active,.sugg button:active,.nav button:active,button.brand:active{transform:none}
+.cardbtn:active .poster{transform:scale(.97)}
+.view{animation:viewin .22s ease}
+@keyframes viewin{from{opacity:0;transform:translateY(6px)}}
+
+/* Back and forward buttons */
+.steps{display:flex;gap:4px}
+.step{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-size:18px;line-height:1;padding:0}
+.step:disabled{opacity:.35;cursor:default}
+.step:not(:disabled):hover{border-color:var(--muted)}
+.mnav{display:flex;gap:6px;margin-bottom:12px}
+
+/* Brand name: larger serif italic with a soft indigo-to-rose tint */
+:root{--brand1:#5a5fd8;--brand2:#c2578f}
+@media (prefers-color-scheme:dark){:root{--brand1:#a5aaff;--brand2:#f2a0c8}}
+.logo,button.logo.brand{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:.01em;
+  background-image:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.1em}
+.panel .logo{font-size:38px;margin-bottom:4px}
+@media(max-width:700px){.logo,button.logo.brand{font-size:24px}}
+
+/* Like and dislike */
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.reactions{display:inline-flex;gap:8px}
+.rbtn{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:14px}
+.rbtn svg{fill:transparent;transition:fill .15s}
+.rbtn.dislike svg{transform:rotate(180deg)}
+.rbtn:hover{color:var(--text)}
+.rbtn.like.on{color:#15803d;border-color:#22a35a;background:color-mix(in srgb,#22c55e 15%,var(--panel))}
+.rbtn.dislike.on{color:#be123c;border-color:#e11d48;background:color-mix(in srgb,#f43f5e 14%,var(--panel))}
+.rbtn.on svg{fill:currentColor}
+@media (prefers-color-scheme:dark){.rbtn.like.on{color:#6ee7a0}.rbtn.dislike.on{color:#fda4b8}}
+
+/* Softer selected state for like and dislike */
+.rbtn{transition:color .2s,border-color .2s,background-color .2s,transform .12s}
+.rbtn.like.on{color:#3f7d58;border-color:color-mix(in srgb,#22a35a 40%,var(--line));background:color-mix(in srgb,#22c55e 6%,var(--panel))}
+.rbtn.dislike.on{color:#b04a62;border-color:color-mix(in srgb,#e11d48 38%,var(--line));background:color-mix(in srgb,#f43f5e 6%,var(--panel))}
+.rbtn.on svg{fill:currentColor;fill-opacity:.18}
+@media (prefers-color-scheme:dark){.rbtn.like.on{color:#8fcaa6}.rbtn.dislike.on{color:#e3a0b2}}
+
+/* Faint floating posters in the background */
+.floaters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.floater{position:absolute;opacity:.1;filter:saturate(.8);will-change:transform;animation:drift var(--d) ease-in-out var(--s) infinite alternate}
+.floater .poster{height:auto;aspect-ratio:2/3;box-shadow:none;font-size:12px;transition:none}
+@keyframes drift{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-28px) rotate(calc(var(--r) + 3deg))}}
+main,.panel{position:relative;z-index:1}
+@media (prefers-color-scheme:dark){.floater{opacity:.13}}
+@media(max-width:700px){.floater:nth-child(n+5){display:none}}
+
+/* Clearer drift: wider and a little faster. Runs even if the system asks for reduced motion (it is very slow and faint); the footer link turns it off. */
+@keyframes drift{from{transform:translate(0,0) rotate(var(--r))}to{transform:translate(14px,-64px) rotate(calc(var(--r) + 4deg))}}
+.floater{animation:drift calc(var(--d) * .65) ease-in-out var(--s) infinite alternate}
+@media(prefers-reduced-motion:reduce){.floaters:not(.still) .floater{animation:drift calc(var(--d) * .65) ease-in-out var(--s) infinite alternate!important}}
+.floaters.still .floater{animation:none!important}
