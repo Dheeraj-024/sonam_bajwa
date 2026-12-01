@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getSession, logout, saveGenres, toggleWatchlist, setReaction, getMoviesByIds, getGenres, getTrending, getPicked, getHiddenGems, getTopByGenre } from "./api.js";
+import { getSession, logout, saveGenres, toggleWatchlist, setReaction, getMoviesByIds, getGenres, getFeatured, getTrending, getPicked, getHiddenGems, getTopByGenre } from "./api.js";
 import { useFetch } from "./hooks/useFetch.js";
 import { WatchlistCtx } from "./WatchlistContext.jsx";
 import Login from "./components/Login.jsx";
@@ -40,15 +40,21 @@ export default function App() {
   const ug = user?.genres ?? [];
   const wl = user?.watchlist ?? [];
   const genres = useFetch(getGenres, []);
-  const featured = useFetch(() => getTrending("World"), []);
+  const featured = useFetch(getFeatured, []);
   const trending = useFetch(() => getTrending(scope), [scope]);
   const picked = useFetch(() => (ug.length ? getPicked(ug) : Promise.resolve([])), [ug.join(",")]);
   const gems = useFetch(getHiddenGems, []);
   const top = useFetch(() => getTopByGenre(genre), [genre]);
   const saved = useFetch(() => (wl.length ? getMoviesByIds(wl) : Promise.resolve([])), [wl.join(",")]);
 
+  useEffect(() => {
+    if (genres.data?.length && !genres.data.includes(genre)) {
+      setGenre(genres.data[0]);
+    }
+  }, [genres.data, genre]);
+
   if (user === undefined) return <p className="sub" style={{ padding: 20 }}>Loading…</p>;
-  if (!user) return <><Floaters movies={featured.data} still={still} /><Login onAuth={setUser} appName={APP_NAME} /></>;
+  if (!user) return <><Floaters movies={trending.data} still={still} /><Login onAuth={setUser} appName={APP_NAME} /></>;
 
   const clamp = (h, d) => ({ ...h, i: Math.min(Math.max(h.i + d, 0), h.items.length - 1) });
   const go = (v, f = {}) => {
@@ -70,11 +76,11 @@ export default function App() {
   const reactions = user.reactions ?? {};
   const react = async (id, v) => setUser(await setReaction(user, id, v));
   const pickedVisible = { ...picked, data: picked.data?.filter((m) => reactions[m.id] !== -1) }; // hide disliked movies
-  const f = featured.data?.[0];
+  const f = featured.data;
 
   return (
     <WatchlistCtx.Provider value={{ ids: wl, toggle: toggleSaved, reactions, react }}>
-      <Floaters movies={featured.data} still={still} />
+      <Floaters movies={trending.data} still={still} />
       <header>
         <button className="logo brand" onClick={() => go("home")}>{APP_NAME}</button>
         <div className="steps">
@@ -97,19 +103,37 @@ export default function App() {
         {view === "watchlist" && (
           <>
             <h2 style={{ marginTop: 0 }}>Your watchlist</h2>
-            {saved.data?.length ? <div className="grid">{saved.data.map((m) => <MovieCard key={m.id} movie={m} onOpen={openMovie} />)}</div>
+            {wl.length > 0 && saved.loading ? <p className="sub">Loading watchlist…</p>
+              : saved.error ? <p className="err">{saved.error}</p>
+              : saved.data?.length ? <div className="grid">{saved.data.map((m) => <MovieCard key={m.id} movie={m} onOpen={openMovie} />)}</div>
               : <p className="sub">Nothing saved yet. Use the + on any movie to add it here.</p>}
           </>
         )}
 
         {view === "home" && (
           <>
-            {f && (
+            {featured.loading ? (
+              <section className="feature">
+                <div>
+                  <p className="sub">Featured this week</p>
+                  <p className="sub">Loading featured movie…</p>
+                </div>
+              </section>
+            ) : featured.error ? (
+              <section className="feature">
+                <div>
+                  <p className="sub">Featured this week</p>
+                  <p className="err">{featured.error}</p>
+                </div>
+              </section>
+            ) : f && (
               <section className="feature">
                 <div>
                   <p className="sub">Featured this week</p>
                   <h1>{f.title}</h1>
-                  <p className="sub">{f.year} · {f.genres.join(", ")} · ★ {f.rating.toFixed(1)}</p>
+                  <p className="sub">
+                    {f.year ?? "—"} · {f.genres?.length ? f.genres.join(", ") : "Movie"} · ★ {typeof f.rating === "number" ? f.rating.toFixed(1) : "—"}
+                  </p>
                   <p>{f.overview}</p>
                   <button className="solid" onClick={() => openMovie(f)}>View details</button>{" "}
                   <button className="ghost" onClick={() => toggleSaved(f.id)}>{wl.includes(f.id) ? "✓ In watchlist" : "+ Watchlist"}</button>
@@ -120,7 +144,9 @@ export default function App() {
             )}
 
             <p className="sub" style={{ marginTop: 28 }}>Browse by genre</p>
-            <div className="chips">{genres.data?.map((g) => <button key={g} className="chip" onClick={() => go("browse", { genre: g })}>{g}</button>)}</div>
+            {genres.loading ? <p className="sub">Loading genres…</p>
+              : genres.error ? <p className="err">{genres.error}</p>
+              : <div className="chips">{genres.data?.map((g) => <button key={g} className="chip" onClick={() => go("browse", { genre: g })}>{g}</button>)}</div>}
 
             <MovieRow id="trending" title="Trending" sub="What people are watching right now" state={trending} onOpen={openMovie}
               onViewAll={() => go("browse", { sort: "popularity" })}

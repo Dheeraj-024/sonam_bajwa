@@ -12,7 +12,9 @@ export default function SearchBar({ onSubmit, onOpen }) {
   useEffect(() => {
     if (!debounced) return setSuggestions([]);
     let live = true;
-    searchMovies(debounced).then((r) => live && setSuggestions(r.slice(0, 5))).catch(() => {});
+    searchMovies(debounced)
+      .then((r) => live && setSuggestions(r.slice(0, 5)))
+      .catch(() => live && setSuggestions([]));
     return () => { live = false; };
   }, [debounced]);
 
@@ -26,7 +28,10 @@ export default function SearchBar({ onSubmit, onOpen }) {
       {open && value.trim() && suggestions.length > 0 && (
         <div className="sugg">
           {suggestions.map((m) => (
-            <button key={m.id} onClick={() => { setOpen(false); onOpen(m); }}>{m.title}<span>{m.year} · ★ {m.rating.toFixed(1)}</span></button>
+            <button key={m.id} onClick={() => { setOpen(false); onOpen(m); }}>
+              {m.title}
+              <span>{m.year ?? "—"} · ★ {typeof m.rating === "number" ? m.rating.toFixed(1) : "—"}</span>
+            </button>
           ))}
           <button className="all" onClick={submit}>See all results</button>
         </div>

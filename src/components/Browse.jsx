@@ -22,7 +22,8 @@ export default function Browse({ filters: f, setFilters, genres, onOpen }) {
         <Sel label="Sort by" k="sort"><option value="popularity">Popularity</option><option value="rating">Rating</option><option value="year">Newest</option></Sel>
         {dirty && <button className="link" onClick={() => setFilters(DEFAULT_FILTERS)}>Reset</button>}
       </div>
-      {state.loading && !state.data ? <p className="sub">Loading…</p>
+      {state.loading ? <p className="sub">Loading…</p>
+        : state.error ? <p className="err">{state.error}</p>
         : state.data?.length ? (<><p className="sub">{state.data.length} movies</p><div className="grid">{state.data.map((m) => <MovieCard key={m.id} movie={m} onOpen={onOpen} />)}</div></>)
         : <p className="sub">No movies match these filters. Try removing one.</p>}
     </>

@@ -27,7 +27,11 @@ export default function Login({ onAuth, appName }) {
       <p className="sub">{mode === "login" ? "Welcome back. Sign in to see your picks." : "Create an account and pick your favourite genres."}</p>
       <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <input type="password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} onKeyDown={(e) => e.key === "Enter" && submit()} />
-      {mode === "signup" && genres.data && <GenreChips genres={genres.data} selected={picked} onToggle={toggle} />}
+      {mode === "signup" && (
+        genres.loading ? <p className="sub">Loading genres…</p>
+          : genres.error ? <p className="err">{genres.error}</p>
+          : genres.data && <GenreChips genres={genres.data} selected={picked} onToggle={toggle} />
+      )}
       <div className="err">{err}</div>
       <button className="primary" disabled={busy} onClick={submit}>{mode === "login" ? "Sign in" : "Create account"}</button>
       <p className="sub" style={{ marginTop: 14 }}>
